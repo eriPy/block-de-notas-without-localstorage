@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+:root {/*unos cuantos datos en variables listas*/
+  --color-fondo: #0f0f1a;
+  --color-primario: #7c3aed;
+  --color-texto: #e2e8f0;
+  --color-texto-suave: #94a3b8;
+  --borde-radio: 12px;
+  --font-family: 'Inter', sans-serif;
+  --font-family-two: 'Fira Code', monospace;
+}
+.oculto {/*hacemos una clase para ocultar el contenido que no queramos mostrar al comienzo*/
+    display: none;
+}
+.no-cumple {
+    border-color: red;/*borde rojo*/
+    text-transform: uppercase;/*lo hacemos mayusculas*/
+}
+.toggle {/*creamos la caja donde estaran los elementos*/
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+  position: relative;/*permite que los elementos internos con position: absolute se posicionen respecto a esta caja*/
+}
+.toggle-input {/*oculta el cuadro del checkbox*/
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle-slider {/*creamos la barra para deslizar*/
+  position: absolute;/*para ubicarlos luego en e toggle*/
+  top: 0; left: 0;
+  width: 100%;/*para que ocupe todo su ancho y largo*/
+  height: 100%;
+  background-color: #ccc;/*el color del fondo*/
+  border-radius: 999px;/*un circulo*/
+  cursor: pointer;
+  transition: background-color 0.3s ease;/*para que se vea que se mueve*/
+}
+.toggle-slider::before {/*el punto para deslizar*/
+  content: "";/*que no tenga nada adentro*/
+  position: absolute;/*para poder manejarla dentro del toggle*/
+  width: 20px;/*las medidas para un cuadro*/
+  height: 20px;
+  border-radius: 50%;/*luego lo hacemos circulo*/
+  background-color: white;/*el color de la esfera*/
+  top: 3px;
+  left: 3px;
+  transition: transform 0.3s ease;/*que se note el cambio*/
+}
+.toggle-input:checked + .toggle-slider {/*cambia el color cuando se haga check*/
+  background-color: #34d399;
+}
+.toggle-input:checked + .toggle-slider::before {
+  transform: translateX(24px);/*mueve el punto*/
+}
+.contenedor-notas {/*para que se acomeden bien las notas*/
+    display: flex;
+  flex-wrap: wrap;      
+  gap: 24px;            
+  justify-content: center;
+  padding: 24px;
+}
+.nota {/*la forma de la nota*/
+    width: 250px;
+    background-color: white;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+.titulo {
+    width: 100%;
+    height: 25%;
+    margin: 0;
+    display: flex;
+    font-size: 25px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family);
+    font-weight: bold;
+}
+.nota-completada {/*cuando la nota haya sido completada*/
+    width: 250px;
+    background-color: rgb(72, 255, 72);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+.nota-vencida {/*si el tiempo de duracion de la nota ya vencio*/
+    opacity: 0.5;
+    filter: grayscale(100%);
+    animation: none;
+}
+.nota-urgente {
+    animation: pulso 1s infinite alternate;
+    background-color: rgb(255, 140, 140);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+@keyframes pulso {
+    from { transform: translateY(0); }
+    to { transform: translateY(4px); }
+}
+.descripcion-nota {
+    font-family: var(--font-family);
+    font-weight: bold;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    
+}
+body {/*rellenamos el fondo de la pagina*/
+    background-color: #120031;
+    margin: 0;/*le quitamos los margenes al cuerpo*/
+}
+header {/*el encabezado*/
+    background-color: #00050e;/*le ponemos un color de fondo distinto*/
+    font-family: var(--font-family-two);/*la tipografia es una de las variable que se tienen arriba*/
+    font-weight: bold;/*lo hacemos en negrita*/
+    font-size: 25px;/*el tamaño de la fuente*/
+    color:white;/*el color del texto*/
+    width: 100%;/*que cubra todo en horizontal*/
+    height: 100px;/*la altura en vertical*/
+    padding: 5px 24px;/*el pading es el espacio entre el contenido y su borde (arriba/abajo, derecha/izquierda) */
+    display: flex;/*convierte el texto en flex, esto permite que se ordenen en horizontal en vez de vertical */
+    align-items: center;/*controla la alineacion de las cosas, en este caso en vertical*/
+    justify-content: center;/*alinea las cosas en horizontal*/
+    margin: 0;/*para que no haya borde en ningun lado*/
+}
+main {/*alineamos los elementos en el main*/
+  display: flex;
+  flex-direction: column;/*acomoda los elementos en vertical, uno encima del otro*/
+  align-items: center;
+  justify-content: center;
+  gap: 30px;/*da un espacio entre elementos*/        
+  width: 100%;
+}
+h2 {/*para el texto*/
+    color: white;
+    font-family: var(--font-family);
+    font-weight: bold;
+    font-size: 20px;
+}
+button {/*para los botones*/
+    background-color: aqua;/*el color del boton*/
+    font-family: var(--font-family);
+    font-size: 15px;
+    font-weight: bold;
+    color: black;
+    width: 175px;
+    height: 30px;
+    border: none;/*le quitamos el borde a los botones*/
+}
+button:hover{/*al poner la flecha sobre el boton*/
+    background-color: rgb(3, 190, 190);
+    transform: translateY(-4px);/*va a moverse hacia arriba para resaltar*/
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);/*los numeros son el desplazamiento: horizontal, vertical, desenoque, y el rgba es la sombra*/
+}
+.panel-control, form, div {/*para que el panel de control y todo lo que este adentro se acomode*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+input {/*para los inputs*/
+    width: 300px;
+    height: 35px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: var(--font-family);
+}
